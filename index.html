@@ -5,8 +5,57 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="styles.css">
     <script src="script.js" defer></script>
-    <title>Library</title>
+    <title>My Library</title>
   </head>
   <body>
+    <div>
+      <h1>My Library</h1>
+
+      <button type="button" command="show-modal" commandfor="new-book-modal">Add book</button>
+    </div>
+
+    <dialog id="new-book-modal">
+      <form method="dialog">
+        <label class="field">
+          Title:
+          <input type="text" name="title" autocomplete="on">
+        </label>
+
+        <label class="field">
+          Author:
+          <input type="text" name="author" autocomplete="on">
+        </label>
+
+        <label class="field">
+          Pages:
+          <input type="number" name="page_count" autocomplete="on">
+        </label>
+
+        <label class="field">
+          Read?
+          <input type="checkbox" name="has_read">
+        </label>
+
+        <div class="controls">
+          <button type="button" command="close" commandfor="new-book-modal">Cancel</button>
+          <button type="submit">Confirm</button>
+        </div>
+      </form>
+    </dialog>
+
+    <main class="book-grid">
+      <template id="book-template">
+        <article class="book-card">
+          <h2 class="title"></h2>
+          <p class="author">Author: </p>
+          <p class="page-count">Pages: </p>
+          <p class="has-read">Status: </p>
+          <div class="controls">
+            <button type="button" class="remove-book-button">Remove</button>
+            <button type="button" class="toggle-read-button">Change status</button>
+          </div>
+        </article>
+      </template>
+    </main>
   </body>
 </html>
