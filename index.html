@@ -15,20 +15,20 @@
     </div>
 
     <dialog id="new-book-modal">
-      <form method="dialog">
+      <form method="dialog" novalidate>
         <label class="field">
           Title:
-          <input type="text" name="title" autocomplete="on">
+          <input type="text" name="title" autocomplete="on" required>
         </label>
 
         <label class="field">
           Author:
-          <input type="text" name="author" autocomplete="on">
+          <input type="text" name="author" autocomplete="on" required>
         </label>
 
         <label class="field">
           Pages:
-          <input type="number" name="page_count" autocomplete="on">
+          <input type="number" name="page_count" autocomplete="on" required>
         </label>
 
         <label class="field">

@@ -81,12 +81,14 @@ document.querySelector('button[command="close"]').addEventListener("click", (e) 
 
 document.querySelector("#new-book-modal form").addEventListener("submit", (e) => {
   const formElement = e.target;
-  const formData = new FormData(e.target);
-  const bookValues = Array.from(formData.values());
 
-  if (bookValues.some((value) => value.length === 0)) {
+  if (anyErrors(formElement)) {
+    e.preventDefault();
     return;
   }
+
+  const formData = new FormData(e.target);
+  const bookValues = Array.from(formData.values());
 
   const book = addBookToLibrary(...bookValues);
 
@@ -95,3 +97,30 @@ document.querySelector("#new-book-modal form").addEventListener("submit", (e) =>
 
   formElement.reset();
 });
+
+function anyErrors(form) {
+  const titleField = form.querySelector(`[name="title"]`);
+  const authorField = form.querySelector(`[name="author"]`);
+  const pageCountField = form.querySelector(`[name="page_count"]`);
+
+  for (const field of form.elements) {
+    if ("setCustomValidity" in field) {
+      field.setCustomValidity("");
+    }
+  }
+
+  if (!form.checkValidity()) {
+    if (titleField.validity.valueMissing) {
+      titleField.setCustomValidity("Please insert a title for the book.");
+    } else if (authorField.validity.valueMissing) {
+      authorField.setCustomValidity("Please enter the book's author's name.");
+    } else if (pageCountField.validity.valueMissing) {
+      pageCountField.setCustomValidity("Please enter the book's number of pages");
+    }
+
+    form.reportValidity();
+    return true;
+  }
+
+  return false;
+}
